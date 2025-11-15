@@ -13,10 +13,13 @@ type User struct {
 func main() {
 	fmt.Println("Starting application...")
 
-	// Create a nil pointer - this will cause a crash
-	var user *User = nil
+	// Properly instantiate a User to avoid nil pointer dereference
+	user := &User{
+		Name:  "Default Name",
+		Email: "default@example.com",
+		Age:   0,
+	}
 
-	// Attempting to access a field on a nil pointer will panic
 	fmt.Printf("User name: %s\n", user.Name)
 	fmt.Printf("User email: %s\n", user.Email)
 	fmt.Printf("User age: %d\n", user.Age)
